@@ -1,0 +1,16 @@
+# Exact versions that produced the committed model.joblib, figures and reports
+# (Python 3.14.9, Linux). Requires Python >= 3.12 (pandas 3.1 and scikit-learn 1.9 need it);
+# on Python 3.10-3.11 install requirements.txt and run `python train.py` to rebuild the model.
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.2
+scikit-learn==1.9.1
+threadpoolctl==3.8.0
+matplotlib==3.11.2
+joblib==1.6.0
+fastapi==0.166.0
+starlette==1.10.0
+pydantic==2.14.4
+pydantic_core==2.50.5
+uvicorn==0.56.0
+httpx==0.29.0
