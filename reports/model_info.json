@@ -1,0 +1,7 @@
+{
+  "model": "KNN (k=5, MinMax)",
+  "pipeline": "Pipeline(steps=[('scaler', MinMaxScaler()), ('clf', KNeighborsClassifier())])",
+  "trained_on": "80% stratified split of sklearn.datasets.load_digits (random_state=42)",
+  "input": "8x8 matrix, values in [0, 16], flattened row-major to 64 features",
+  "sklearn_version": "1.9.1"
+}

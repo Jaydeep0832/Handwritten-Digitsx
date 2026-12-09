@@ -1,0 +1,77 @@
+====================================================================== 
+Task 1 - Data exploration
+======================================================================
+images: (1797, 8, 8)  ->  X (features): (1797, 64)  y: (1797,)
+Verified: X[i] == images[i].reshape(64) (row-major), feature k = pixel(row=k//8, col=k%8)
+Pixel range observed: 0.0 to 16.0 | integer valued: True
+Missing values: 0 | exact duplicate images: 0
+Zero-variance pixels (always 0): [0, 32, 39]
+Class counts: {'0': 178, '1': 182, '2': 177, '3': 183, '4': 181, '5': 182, '6': 181, '7': 179, '8': 174, '9': 180}
+Class balance chi-square p=1.0 | ink Kruskal-Wallis p=3.18e-10 | ink outliers (IQR, per class)=3
+====================================================================== 
+Task 2 - Stratified 80/20 split
+======================================================================
+train: (1437, 64)  test: (360, 64)
+train class counts: [142, 146, 142, 146, 145, 145, 145, 143, 139, 144]
+test  class counts: [36, 36, 35, 37, 36, 37, 36, 36, 35, 36]
+Identical images shared between train and test: 0
+====================================================================== 
+Task 3 - 5-fold StratifiedKFold CV (training data only)
+======================================================================
+Scaling comparison (training CV):
+                    model        scaling  accuracy_mean  accuracy_std  f1_macro_mean  f1_macro_std  fit_time_s_mean
+                KNN (k=5)           none         0.9875        0.0075         0.9875        0.0074           0.0008
+                KNN (k=5)   MinMaxScaler         0.9868        0.0074         0.9867        0.0074           0.0012
+                KNN (k=5) StandardScaler         0.9756        0.0099         0.9756        0.0098           0.0014
+Logistic Regression (C=1)           none         0.9631        0.0078         0.9630        0.0078           0.0619
+Logistic Regression (C=1)   MinMaxScaler         0.9638        0.0090         0.9638        0.0088           0.0334
+Logistic Regression (C=1) StandardScaler         0.9680        0.0074         0.9679        0.0073           0.0159
+  Dummy (most_frequent)            acc=0.1009±0.0002 macroF1=0.0183±0.0000 fit=0.6ms predict=4.4ms
+  KNN (k=5, MinMax)                acc=0.9868±0.0074 macroF1=0.9867±0.0074 fit=1.3ms predict=19.5ms
+  Logistic Regression (C=1, Std)   acc=0.9680±0.0074 macroF1=0.9679±0.0073 fit=16.0ms predict=4.8ms
+Hyperparameter sensitivity (macro F1, training CV):
+       model         param  f1_macro_mean  f1_macro_std
+KNN (MinMax) n_neighbors=1         0.9854        0.0067
+KNN (MinMax) n_neighbors=3         0.9874        0.0051
+KNN (MinMax) n_neighbors=5         0.9867        0.0074
+KNN (MinMax) n_neighbors=7         0.9811        0.0065
+KNN (MinMax) n_neighbors=9         0.9783        0.0072
+LogReg (Std)        C=0.01         0.9436        0.0096
+LogReg (Std)         C=0.1         0.9631        0.0101
+LogReg (Std)         C=1.0         0.9679        0.0073
+LogReg (Std)        C=10.0         0.9666        0.0054
+Selected model (highest CV macro F1): KNN (k=5, MinMax)
+KNN (k=5, MinMax) vs Logistic Regression (C=1, Std): corrected t-test (accuracy) p=0.053, McNemar (out-of-fold) p=7.43e-06
+====================================================================== 
+Task 4 - Final evaluation on held-out test set (single use)
+======================================================================
+              precision    recall  f1-score   support
+
+           0     1.0000    1.0000    1.0000        36
+           1     0.9474    1.0000    0.9730        36
+           2     1.0000    1.0000    1.0000        35
+           3     1.0000    1.0000    1.0000        37
+           4     0.9730    1.0000    0.9863        36
+           5     1.0000    1.0000    1.0000        37
+           6     1.0000    0.9722    0.9859        36
+           7     0.9730    1.0000    0.9863        36
+           8     0.9412    0.9143    0.9275        35
+           9     1.0000    0.9444    0.9714        36
+
+    accuracy                         0.9833       360
+   macro avg     0.9834    0.9831    0.9830       360
+weighted avg     0.9836    0.9833    0.9832       360
+
+Confusion pairs (actual -> predicted):
+ actual  predicted  count
+      8          1      2
+      6          8      1
+      8          7      1
+      9          4      1
+      9          8      1
+Bootstrap 95% CI: accuracy [0.9694, 0.9944], macro F1 [0.9672, 0.9946]
+TEST accuracy=0.9833 macroP=0.9834 macroR=0.9831 macroF1=0.9830
+====================================================================== 
+Task 5 - Serialization
+======================================================================
+Saved model.joblib; reload check passed. Examples written to examples/
