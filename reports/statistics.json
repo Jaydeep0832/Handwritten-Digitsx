@@ -1,0 +1,206 @@
+{
+  "data": {
+    "class_balance_chi2": {
+      "statistic": 0.379,
+      "p_value": 1.0,
+      "df": 9
+    },
+    "total_ink_by_class": [
+      {
+        "digit": 0,
+        "mean": 316.9,
+        "median": 313.5,
+        "std": 37.7,
+        "min": 257.0,
+        "max": 405.0
+      },
+      {
+        "digit": 1,
+        "mean": 313.2,
+        "median": 311.0,
+        "std": 45.5,
+        "min": 185.0,
+        "max": 433.0
+      },
+      {
+        "digit": 2,
+        "mean": 313.9,
+        "median": 315.0,
+        "std": 29.7,
+        "min": 256.0,
+        "max": 368.0
+      },
+      {
+        "digit": 3,
+        "mean": 306.8,
+        "median": 307.0,
+        "std": 32.9,
+        "min": 256.0,
+        "max": 371.0
+      },
+      {
+        "digit": 4,
+        "mean": 310.7,
+        "median": 314.0,
+        "std": 26.8,
+        "min": 247.0,
+        "max": 359.0
+      },
+      {
+        "digit": 5,
+        "mean": 307.2,
+        "median": 306.5,
+        "std": 29.4,
+        "min": 226.0,
+        "max": 376.0
+      },
+      {
+        "digit": 6,
+        "mean": 311.2,
+        "median": 311.0,
+        "std": 34.0,
+        "min": 256.0,
+        "max": 395.0
+      },
+      {
+        "digit": 7,
+        "mean": 303.3,
+        "median": 303.0,
+        "std": 29.6,
+        "min": 230.0,
+        "max": 372.0
+      },
+      {
+        "digit": 8,
+        "mean": 329.9,
+        "median": 329.5,
+        "std": 34.2,
+        "min": 256.0,
+        "max": 409.0
+      },
+      {
+        "digit": 9,
+        "mean": 313.3,
+        "median": 313.0,
+        "std": 35.0,
+        "min": 257.0,
+        "max": 398.0
+      }
+    ],
+    "total_ink_overall": {
+      "mean": 312.6,
+      "median": 313.0,
+      "std": 34.5
+    },
+    "total_ink_kruskal_wallis": {
+      "H": 63.2,
+      "p_value": 3.18e-10
+    },
+    "ink_outliers_iqr_within_class": {
+      "count": 3,
+      "percent": 0.17,
+      "dataset_rows": [
+        818,
+        1626,
+        1747
+      ]
+    },
+    "pixel_mean_overall": 4.884,
+    "pixel_std_overall": 6.017,
+    "pixel_correlation": {
+      "n_varying_pixels": 61,
+      "mean_abs_r_adjacent_pixels": 0.406,
+      "mean_abs_r_non_adjacent_pixels": 0.107,
+      "pairs_abs_r_over_0.8": 2,
+      "top_pairs": [
+        {
+          "pixel_a": 2,
+          "pixel_b": 58,
+          "r": 0.938
+        },
+        {
+          "pixel_a": 1,
+          "pixel_b": 57,
+          "r": 0.856
+        },
+        {
+          "pixel_a": 3,
+          "pixel_b": 59,
+          "r": 0.768
+        },
+        {
+          "pixel_a": 13,
+          "pixel_b": 21,
+          "r": 0.733
+        },
+        {
+          "pixel_a": 6,
+          "pixel_b": 14,
+          "r": 0.73
+        }
+      ]
+    },
+    "anova_f": {
+      "pixels_significant_bonferroni_0.05": 56,
+      "top_pixels": [
+        {
+          "pixel": 33,
+          "row": 4,
+          "col": 1,
+          "F": 312.8
+        },
+        {
+          "pixel": 26,
+          "row": 3,
+          "col": 2,
+          "F": 293.1
+        },
+        {
+          "pixel": 42,
+          "row": 5,
+          "col": 2,
+          "F": 268.8
+        },
+        {
+          "pixel": 34,
+          "row": 4,
+          "col": 2,
+          "F": 254.4
+        },
+        {
+          "pixel": 28,
+          "row": 3,
+          "col": 4,
+          "F": 236.7
+        }
+      ]
+    }
+  },
+  "model_comparison": {
+    "corrected_t_test_accuracy": {
+      "mean_diff": 0.0188,
+      "t": 2.72,
+      "df": 4,
+      "p_value": 0.053
+    },
+    "corrected_t_test_f1_macro": {
+      "mean_diff": 0.0189,
+      "t": 2.741,
+      "df": 4,
+      "p_value": 0.0519
+    },
+    "mcnemar_out_of_fold": {
+      "a_right_b_wrong": 32,
+      "a_wrong_b_right": 5,
+      "p_value": 7.43e-06
+    },
+    "out_of_fold_accuracy": {
+      "KNN (k=5, MinMax)": 0.9868,
+      "Logistic Regression (C=1, Std)": 0.968
+    },
+    "models": [
+      "KNN (k=5, MinMax)",
+      "Logistic Regression (C=1, Std)"
+    ]
+  }
+}
